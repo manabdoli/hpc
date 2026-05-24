@@ -1,0 +1,92 @@
+---
+title: "suer-system"
+format: html
+---
+
+## Find Loarge Folders
+
+```bash
+sudo du -h --max-depth=1 /var # or its subfolders
+
+```
+
+## Thining Root:
+Parts of cache (`var/cache`) folder can be moved to a different partition to keep the root partition lean:
+
+### Fedora
+
+To move `/var/cache/dnf`:
+
+```bash
+# create a folder at new partition (remote var: rvar)
+sudo mkdir -p /mnt/rvar/cache/dnf
+# move everythin to the new place
+sudo rsync -avh /var/cache/dnf /mnt/rvar/cache/dnf
+# bind to the new place
+sudo mount --bind /mnt/rvar/cache/dnf /var/cache/dnf
+
+## to make permamant: add the followint to /etc/fstab
+/mnt/rvar/cache/dnf /var/cache/dnf none bind 0 0
+```
+
+same thing for `PackageKit`:
+
+```bash
+# create a folder at new partition (remote var: rvar)
+sudo mkdir -p /mnt/rvar/cache/packagekit
+# move everythin to the new place
+sudo rsync -avh /var/cache/PackageKit /mnt/rvar/cache/packagekit
+# bind to the new place
+sudo mount --bind /mnt/rvar/cache/packagekit /var/cache/PackageKit
+
+## to make permamant: add the followint to /etc/fstab
+/mnt/rvar/cache/packagekit /var/cache/PackageKit none bind 0 0
+
+```
+
+
+## Other folders
+
+- `/var/lib/containers` to `/mnt/rvar/containers`
+- `/var/lib/flatpak` to `/mnt/rvar/flatpak`
+
+
+### Temp Dir
+
+```bash
+sudo mkdir -p /mnt/tmp
+sudo chmod 1777 /mnt/tmp
+
+# Add to /etc/environment
+TMPDIR=/mnt/tmp
+
+```
+
+### MX Linux
+Reuse `dnf` in Fedora, replace it with `apt/archives`.
+
+# Internet Traffic Speed
+
+## Using `nethogs`:
+
+```bash
+# Install: Fedora
+sudo dnf install nethogs
+# Install: MX
+sudo apt install nethogs
+```
+
+# Boot 
+
+## Booting from Grub
+
+GRUB:
+	- List all partitions: `ls`
+	- List a particular partition: `ls (hd0,gpt8)`
+	- Set root to the partition: `set root=(hd0,gpt8)`
+	- Load modules: `insmod normal`
+	- Boot: `normal`
+	
+To know which modules are available: `help modules`
+
+
