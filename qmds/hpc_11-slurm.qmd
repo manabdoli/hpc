@@ -1,0 +1,109 @@
+---
+title: "SLURM"
+subtitle: "HPC: Getting Started Guide"
+subsubtitle: "A Trial-Born Tutorial for New Users"
+author: "Mansour Abdoli"
+ai.disclousure: "Claude is used to generate the inisital draft"
+date: "March 13, 2026"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-title: "Contents"
+    theme: cosmo
+    code-copy: true
+    code-fold: false
+    highlight-style: github
+    number-sections: true
+    include-in-header: _header.html
+    include-after-body: _footer.html
+  pdf:
+    geometry:
+      - margin=0.75in
+      - bottom=1in
+    include-in-header: _pdf-header.tex
+    
+
+execute:
+  eval: true
+  echo: true
+params:
+  footerMsg: "*Tutorial last updated: `r Sys.Date()`*"
+
+---
+
+## Overview
+
+**SLURM** (Simple Linux Utility for Resource Management) is a system tool that seats between users and a cluster and make a fair, secure, and efficient use of the cluster nodes possible.
+
+A **HPC** consists of:
+
+- **Login Node(s)**: a device where users get connected using `ssh`.
+- **Computation Nodes**: the set of powerful CPU and GPUs that user can use through SLURM.
+- **SLURM**: that accepts requests from users and use the HPC resources to respond to those requests.
+
+User's request could include running a computational job, checking its status, or canceling it. The results of these requests are either shown on login node's terminal or saved on its filesystem. User can use `scp` to download those files produced through the process.
+
+
+The following image from [The University of Bonn](https://www.uni-bonn.de/en)'s [HPC Wiki](https://wiki.hpc.uni-bonn.de/) shows the relationship between the user and the cluster, including SLURM.
+
+![](https://wiki.hpc.uni-bonn.de/cluster-structure.png)
+
+
+## SLURM Partitions
+HPC nodes are usually divided into smaller groups of similar items (CPU or GPU) and capability (speed and memory size). These groups are called **Partitions** and are used controlled user access so one heavy user gets the benefit of powerful nodes without stalling other users. 
+
+:::{.callout-tip}
+Use `sinfo` to get a list of partitions and their status:
+
+```bash
+sinfo
+```
+:::
+
+
+## SLURM QOS (Quality of Service)
+For a proper resources allocation, users are assigned groups called QOS. These groups are created based on user's computational needs; for example students vs faculty, and those who use GPUs vs those who do not. 
+
+Restricting access to partitions using QOS allows admins to control user access by changing the user's QOS.
+
+
+:::{.callout-tip}
+QOS information can be extracted using `acctmgr`:
+
+
+```bash
+# List available QOS:
+sacctmgr show qos
+
+#Your account’s QOS:
+sacctmgr show user $USER withassoc format=user,account,qos
+```
+:::
+
+
+## SLURM Queue
+SLURM's controller places users jobs in queues and based on thier QOS and availability of resources assigns the jobs to proper partitions. 
+
+:::{.callout-tip}
+Use `squeue` to see jobs in the queue:
+
+```bash
+squeue
+
+# To see a specific user's job:
+squeue -u <user-account>
+
+# To see your own queue
+squeue -u $USER
+
+```
+
+
+
+
+
+```
+:::
+
+squeue -u $USER

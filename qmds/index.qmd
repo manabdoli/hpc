@@ -1,0 +1,46 @@
+---
+title: "Introduction"
+subtitle: "HPC: Getting Started Guide"
+subsubtitle: "A Trial-Born Tutorial for New Users"
+author: "Mansour Abdoli"
+ai.disclousure: "Claude is used to generate the inisital draft"
+date: "March 13, 2026"
+format:
+  pdf:
+    geometry:
+      - margin=0.75in
+      - bottom=1in
+    include-in-header: _pdf-header.tex
+  html:
+    toc: true
+    toc-depth: 3
+    toc-title: "Contents"
+    theme: cosmo
+    code-copy: true
+    code-fold: false
+    highlight-style: github
+    number-sections: true
+    include-in-header: _header.html
+    include-after-body: _footer.html
+
+execute:
+  eval: true
+  echo: true
+params:
+  footerMsg: "*Tutorial last updated: `r Sys.Date()`*"
+
+---
+
+# Overview
+
+This guide plans to track a path to access and use the HPC (High-Performance Computing) cluster — from requesting an account to running your first parallel job in MATLAB, R, or Python. 
+
+:::{.callout-note}
+Note that your your goal or the best path to get to it may not be here; this is just a path! 
+:::
+
+::: {.callout-note}
+Commands shown in this tutorial use `<angle_brackets>` to indicate values you must replace with your own (e.g., replace `<your_username>` with your actual university CWID --Campus-Wide ID).
+:::
+
+##

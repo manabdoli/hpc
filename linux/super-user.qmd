@@ -3,14 +3,14 @@ title: "suer-system"
 format: html
 ---
 
-## Find Loarge Folders
+## Find Large Folders
 
 ```bash
 sudo du -h --max-depth=1 /var # or its subfolders
 
 ```
 
-## Thining Root:
+## Thinning Root:
 Parts of cache (`var/cache`) folder can be moved to a different partition to keep the root partition lean:
 
 ### Fedora

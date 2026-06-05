@@ -51,5 +51,7 @@ rsconnect/
 # MA: ignore HTMLs unless otherwise specified
 *_files/
 *.html
+*.pdf
+*.tex
 .DS_Store
 .positai
