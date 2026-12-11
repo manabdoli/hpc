@@ -1,5 +1,5 @@
 ---
-title: Docker-based HOC Access
+title: Container-based HPC Access
 author: Mansour Abdoli
 ai-disclaimer: Gemini was used to create the commands and steps.
 date: 2025-12-10

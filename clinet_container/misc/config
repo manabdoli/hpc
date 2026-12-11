@@ -1,9 +1,0 @@
-Host turing2 turing2.fullerton.edu
-    HostName turing2.fullerton.edu
-    User mabdoli
-    IdentityFile ~/.ssh/id_tur2
-
-Host *
-    ControlMaster auto
-    ControlPath ~/.ssh/cm-%r@%h:%p
-    ControlPersist 4h
