@@ -1,0 +1,12 @@
+#!/bin/bash
+# Usage: hpc-pull [subpath_or_file] [user@host] [remote_dir]
+set -e
+SUBPATH="${1:-}"
+TARGET="${2:-$HPC_USER@$HPC_HOST}"
+DEST="${3:-$HPC_DIR}"
+
+if [ -n "$SUBPATH" ]; then
+    rsync -avz --progress "$TARGET:$DEST/$SUBPATH" /workspace/
+else
+    rsync -avz --progress "$TARGET:$DEST/" /workspace/
+fi

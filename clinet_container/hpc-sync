@@ -1,0 +1,12 @@
+#!/bin/bash
+# hpc-sync (Usage: hpc-sync [user@host] [remote_dir])
+set -e
+TARGET="${1:-$HPC_USER@$HPC_HOST}"
+DEST="${2:-$HPC_DIR}"
+
+
+ssh "$TARGET" "mkdir -p '$DEST'"
+if ! rsync -avz --progress /workspace/ "$TARGET:$DEST"; then
+    echo "rsync failed on remote host, falling back to scp..."
+    scp -r /workspace/* "$TARGET:$DEST/"
+fi

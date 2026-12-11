@@ -1,0 +1,19 @@
+#!/bin/bash
+# Usage: hpc-submit <job_script> [extra_sbatch_flags...]
+# Example: hpc-submit step2.slurm --dependency=afterok:123456
+set -e
+
+JOB="${1:?Please provide a Slurm script name}"
+shift
+EXTRA_FLAGS="$*"
+
+TARGET="$HPC_USER@$HPC_HOST"
+DEST="$HPC_DIR"
+
+ssh "$TARGET" "mkdir -p '$DEST'"
+rsync -avz /workspace/ "$TARGET:$DEST/"
+
+JOB_ID=$(ssh "$TARGET" "cd '$DEST' && sbatch --parsable $EXTRA_FLAGS '$JOB'")
+echo "Submitted $JOB -> Job ID: $JOB_ID"
+
+
