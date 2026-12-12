@@ -85,7 +85,6 @@ Most likely, you have to send the public key via email to IT (the HPC admin).
 
 This is just for information only.
 
-::: {.panel-tabset}
 
 ### Mac / Linux
 
@@ -107,8 +106,7 @@ type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh <your_username>@<hpc.university.
   "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
 ```
 
-:::
-:::
+---
 
 ## Test Your Connection
 

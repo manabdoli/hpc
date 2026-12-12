@@ -1,33 +1,9 @@
 ---
-title: "SLURM"
-subtitle: "HPC: Getting Started Guide"
-subsubtitle: "A Trial-Born Tutorial for New Users"
+title: "HPC: SLURM"
 author: "Mansour Abdoli"
-ai.disclousure: "Claude is used to generate the inisital draft"
-date: "March 13, 2026"
-format:
-  html:
-    toc: true
-    toc-depth: 3
-    toc-title: "Contents"
-    theme: cosmo
-    code-copy: true
-    code-fold: false
-    highlight-style: github
-    number-sections: true
-    include-in-header: _header.html
-    include-after-body: _footer.html
-  pdf:
-    geometry:
-      - margin=0.75in
-      - bottom=1in
-    include-in-header: _pdf-header.tex
-execute:
-  eval: true
-  echo: true
-params:
-  footerMsg: "*Tutorial last updated: `r Sys.Date()`*"
-
+date: "2026-03-13"
+status: "Active"
+ai_disclaimer: "Drafted with AI assistance (Claude) and verified by the author."
 ---
 
 ## Overview
@@ -51,13 +27,12 @@ The following image from [The University of Bonn](https://www.uni-bonn.de/en)'s 
 ## SLURM Partitions
 HPC nodes are usually divided into smaller groups of similar items (CPU or GPU) and capabilities (speed and memory size). These groups are called **Partitions** and are used to controll user access so no one heavy user gets the benefit of powerful nodes and stalling other users. 
 
-:::{.callout-tip}
-Use `sinfo` to get a list of partitions and their status:
+> [!Tip]
+> Use `sinfo` to get a list of partitions and their status:
 
 ```bash
 sinfo
 ```
-:::
 
 
 ## SLURM QOS (Quality of Service)
@@ -66,8 +41,8 @@ To manage partition allocation based on different needs, access to a group of pa
 QOS also controlls the priority of the users for using the same resource.
 
 
-:::{.callout-tip}
-QOS information can be extracted using `acctmgr`:
+> [!Tip]
+> QOS information can be extracted using `acctmgr`:
 
 
 ```bash
@@ -77,7 +52,7 @@ sacctmgr show qos
 #Your account’s QOS:
 sacctmgr show user $USER withassoc format=user,account,qos
 ```
-:::
+
 
 
 ```{mermaid}
@@ -119,8 +94,8 @@ flowchart LR
 ## SLURM Queue
 SLURM's controller places users jobs in queues and based on their QOS and availability of resources assigns the jobs to proper partitions. 
 
-:::{.callout-tip}
-Use `squeue` to see jobs in the queue:
+> [!Tip]
+> Use `squeue` to see jobs in the queue:
 
 ```bash
 squeue
@@ -132,6 +107,5 @@ squeue -u <user-account>
 squeue -u $USER
 
 ```
-:::
 
 squeue -u $USER

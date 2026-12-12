@@ -1,35 +1,9 @@
 ---
-title: "SLURM"
-subtitle: "HPC: Getting Started Guide"
-subsubtitle: "A Trial-Born Tutorial for New Users"
+title: "HPC: SLURM?"
 author: "Mansour Abdoli"
-ai.disclousure: "Claude is used to generate the inisital draft"
-date: "March 13, 2026"
-format:
-  html:
-    toc: true
-    toc-depth: 3
-    toc-title: "Contents"
-    theme: cosmo
-    code-copy: true
-    code-fold: false
-    highlight-style: github
-    number-sections: true
-    include-in-header: _header.html
-    include-after-body: _footer.html
-  pdf:
-    geometry:
-      - margin=0.75in
-      - bottom=1in
-    include-in-header: _pdf-header.tex
-    
-
-execute:
-  eval: true
-  echo: true
-params:
-  footerMsg: "*Tutorial last updated: `r Sys.Date()`*"
-
+date: "2026-03-13"
+status: "Active"
+ai_disclaimer: "Drafted with AI assistance (Claude) and verified by the author."
 ---
 
 ## Overivew
@@ -70,9 +44,9 @@ Every SLURM job script is a Bash script with `#SBATCH` directives at the top:
 # --- Your commands below ---
 ```
 
-::: {.callout-warning}
-Always create the `logs/` directory before submitting: `mkdir -p logs`
-:::
+> [!Warning]
+> Always create the `logs/` directory before submitting: `mkdir -p logs`
+
 
 ---
 
@@ -186,9 +160,8 @@ R
 install.packages("ggplot2", lib = "~/R/library")
 ```
 
-::: {.callout-tip}
-Add `export R_LIBS_USER=~/R/library` to your `~/.bashrc` so R always finds your personal packages.
-:::
+> [!Tip]
+> Add `export R_LIBS_USER=~/R/library` to your `~/.bashrc` so R always finds your personal packages.
 
 ---
 
@@ -439,9 +412,8 @@ Most HPC systems provide several storage locations with different purposes and p
 | Scratch | `/scratch/<user>` | Large temporary data | **No** | High-speed; purged periodically |
 | Project | `/project/<group>` | Shared group storage | Yes | Ask PI for access |
 
-::: {.callout-warning}
-**Do not store large datasets in your home directory.** Use `/scratch` for job I/O and move important results to `/project` or your local machine when done.
-:::
+> [!Warning]
+> **Do not store large datasets in your home directory.** Use `/scratch` for job I/O and move important results to `/project` or your local machine when done.
 
 Check your current usage:
 
@@ -481,13 +453,12 @@ module unload python/3.11
 module purge
 ```
 
-::: {.callout-tip}
-Add frequently used `module load` commands to your `~/.bashrc` so they load automatically at login:
+> [!Tip]
+> Add frequently used `module load` commands to your `~/.bashrc` so they load automatically at login:
 
 ```bash
 echo "module load anaconda" >> ~/.bashrc
 ```
-:::
 
 ---
 
@@ -523,9 +494,9 @@ seff <job_id>
 sacct -j <job_id> --format=JobID,JobName,State,Elapsed,CPUTime,MaxRSS
 ```
 
-::: {.callout-tip}
-**Optimise your resource requests.** If `seff` shows you used only 20% of requested memory, reduce `--mem` in future jobs. Over-requesting resources means longer queue waits.
-:::
+> [!Tip]
+> **Optimize your resource requests.** If `seff` shows you used only 20% of requested memory, reduce `--mem` in future jobs. Over-requesting resources means longer queue waits.
+
 
 ## Common Issues
 

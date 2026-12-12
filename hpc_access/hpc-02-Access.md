@@ -52,8 +52,8 @@ ssh <your_username>@<hpc.university.edu>
      *(Use PuTTYgen to convert your `id_ed25519` file to `.ppk` format)*
 3. Click **Open**
 
-::: {.callout-tip}
-Save your PuTTY session so you don't have to re-enter settings each time.
-:::
+> [!Tip]
+> Save your PuTTY session so you don't have to re-enter settings each time.
+
 
 
