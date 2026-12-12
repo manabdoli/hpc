@@ -1,31 +1,9 @@
 ---
-title: "Getting Connected"
-subtitle: "HPC: Getting Started Guide"
-subsubtitle: "A Trial-Born Tutorial for New Users"
+title: "HPC: Getting Connected"
 author: "Mansour Abdoli"
-ai.disclousure: "Claude is used to generate the inisital draft"
-date: "March 13, 2026"
-format:
-  html:
-    toc: true
-    toc-depth: 3
-    toc-title: "Contents"
-    theme: cosmo
-    code-copy: true
-    code-fold: false
-    highlight-style: github
-    number-sections: true
-    include-in-header: _header.html
-    include-after-body: _footer.html
-  pdf:
-    geometry:
-      - margin=0.75in
-      - bottom=1in
-    include-in-header: _pdf-header.tex
-    
-execute:
-  eval: false
-  echo: true
+date: "2026-03-13"
+status: "Active"
+ai_disclaimer: "Drafted with AI assistance (Claude) and verified by the author."
 ---
 
 ## Terminal-Based Access
